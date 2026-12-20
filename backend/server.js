@@ -29,14 +29,14 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-if (process.env.NODE_ENV === 'production') {
-  const frontendBuild = path.join(__dirname, '..', 'frontend', 'build');
-  app.use(express.static(frontendBuild));
-  app.get('*', (req, res, next) => {
-    if (req.path.startsWith('/api/')) return next();
-    res.sendFile(path.join(frontendBuild, 'index.html'));
-  });
-}
+// if (process.env.NODE_ENV === 'production') {
+//   const frontendBuild = path.join(__dirname, '..', 'frontend', 'build');
+//   app.use(express.static(frontendBuild));
+//   app.get('*', (req, res, next) => {
+//     if (req.path.startsWith('/api/')) return next();
+//     res.sendFile(path.join(frontendBuild, 'index.html'));
+//   });
+// }
 
 // Root Route
 app.get('/', (req, res) => {
