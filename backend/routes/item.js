@@ -2,11 +2,21 @@ const express = require('express');
 const router = express.Router();
 const { body, validationResult } = require('express-validator');
 const auth = require('../middleware/auth');
-const Item = require('../models/item');
+const Item = require('../models/Item');
 
 // @route   GET api/items
 // @desc    Get all items
 // @access  Public
+router.get('/', async (req, res) => {
+  try {
+    const items = await Item.find().sort({ createdAt: -1 });
+    res.json(items);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).json({ message: 'Unable to load items right now.' });
+  }
+});
+
 router.get('/user/my-items', auth, async (req, res) => {
   try {
     const items = await Item.find({ userId: req.user.id }).sort({ createdAt: -1 });
